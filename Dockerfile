@@ -1,14 +1,9 @@
-# Use lightweight PHP CLI image
 FROM php:8.2-cli-alpine
 
-# Set working directory inside container
 WORKDIR /app
 
-# Copy application files
-COPY . /app
+COPY . .
 
-# Expose port
-EXPOSE 8000
+EXPOSE 10000
 
-# Start PHP built-in web server binding to all network interfaces
-CMD ["php", "-S", "0.0.0.0:8000"]
+CMD sh -c "php -S 0.0.0.0:${PORT:-10000} api.php"
